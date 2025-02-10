@@ -1,3 +1,4 @@
+#![warn(clippy::pedantic)]
 use bracket_lib::prelude::*;
 
 struct State {}
