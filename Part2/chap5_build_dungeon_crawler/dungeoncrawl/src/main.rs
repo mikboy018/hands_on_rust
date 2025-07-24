@@ -14,6 +14,9 @@ mod prelude {
 
 use prelude::*;
 
+pub const DISPLAY_WIDTH: i32 = SCREEN_WIDTH/2;
+pub const DISPLAY_HEIGHT: i32 = SCREEN_HEIGHT/2;
+
 struct State {
     map: Map,
     player: Player,
@@ -44,9 +47,15 @@ impl GameState for State {
 
 fn main() -> BError {
     // println!("Hello, world!");
-    let context = BTermBuilder::simple80x50()
+    let font_path: &'static str = "dungeonfont.png";
+    let context = BTermBuilder::new()
         .with_title("Dungeon Crawler")
         .with_fps_cap(30.0)
+        .with_dimensions(DISPLAY_WIDTH,DISPLAY_HEIGHT)
+        .with_tile_dimensions(32,32)
+        .with_resource_path("resources/")
+        .with_font(font_path,32,32)
+        .with_simple_console_no_bg(DISPLAY_WIDTH, DISPLAY_HEIGHT, font_path)
         .build()?;
     main_loop(context, State::new())
 }
