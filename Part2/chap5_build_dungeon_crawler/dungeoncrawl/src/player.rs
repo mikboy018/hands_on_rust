@@ -5,12 +5,27 @@ pub struct Player {
 }
 
 impl Player {
+    /// Set new player at a position
+    /// 
+    /// # Example
+    /// 
+    /// ```
+    /// player: Player::new(Point::new(1,2));
+    /// ```
     pub fn new(position : Point) -> Self {
         Self {
             position
         }
     }
 
+    /// Render the player at their current position
+    /// 
+    /// # Example
+    /// 
+    /// ```
+    /// ctx: &mut BTerm
+    /// player.render(ctx);
+    /// ```
     pub fn render(&self, ctx: &mut BTerm) {
         ctx.set(
             self.position.x,
@@ -21,6 +36,15 @@ impl Player {
         );
     }
 
+    /// Move the player based on input
+    /// 
+    /// # Example
+    /// 
+    /// ```
+    /// ctx: &mut BTerm;
+    /// map: Map::new();
+    /// player.update(ctx,map);
+    /// ```
     pub fn update(&mut self, ctx: &mut BTerm, map : &Map){
         if let Some(key) = ctx.key {
             let delta  = match key {
