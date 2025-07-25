@@ -1,4 +1,4 @@
-use crate::{prelude::*, systems::collisions::collisions_system};
+use crate::prelude::*;
 mod map_render;
 mod player_input;
 mod entity_render;

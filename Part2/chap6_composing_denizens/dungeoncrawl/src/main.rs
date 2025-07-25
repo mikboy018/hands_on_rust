@@ -1,6 +1,6 @@
 // No longer need, added to the prelude - use bracket_lib::prelude::*;
 mod map;
-mod player;
+//mod player;
 mod map_builder;
 mod camera;
 mod components;
@@ -17,7 +17,6 @@ mod prelude {
     pub const DISPLAY_WIDTH: i32 = SCREEN_WIDTH/2;
     pub const DISPLAY_HEIGHT: i32 = SCREEN_HEIGHT/2;
     pub use crate::map::*;
-    //pub use crate::player::*;
     pub use crate::map_builder::*;
     pub use crate::camera::*;
     pub use crate::components::*;
@@ -28,26 +27,12 @@ mod prelude {
 use prelude::*;
 
 struct State {
-    // Removed CH6 for using legion: map: Map,
-    // Removed CH6 for using legion: player: Player,
-    // Removed CH6 for using legion: camera: Camera,
     ecs: World,
     resources: Resources,
     systems: Schedule
 }
 
 impl State {
-    //fn new() -> Self {
-    //    let mut rng = RandomNumberGenerator::new();
-    //    let map_builder = MapBuilder::new(&mut rng);
-    //    Self { 
-    //        map: map_builder.map,
-    //        player : Player::new(
-    //           map_builder.player_start,
-    //        ),
-    //        camera : Camera::new(map_builder.player_start),
-    //    }
-    //}
     fn new() -> Self {
         let mut ecs = World::default();
         let mut resources = Resources::default();
@@ -78,11 +63,6 @@ impl GameState for State {
         self.resources.insert(ctx.key); // adds contex keyboard to resources, Legion handles replacement of last ctx.key
         self.systems.execute(&mut self.ecs, &mut self.resources);
         render_draw_buffer(ctx).expect("Render error");
-        // TODO Render draw buffer
-        //ctx.print(1,1,"Hiya bracket terminal!");
-        // Removed CH6 for using legion // self.player.update(ctx, &self.map,&mut self.camera);
-        // Removed CH6 for using legion // self.map.render(ctx,&self.camera);
-        // Removed CH6 for using legion // self.player.render(ctx,&self.camera);
     }
 }
 
