@@ -17,7 +17,7 @@ mod prelude {
     pub const DISPLAY_WIDTH: i32 = SCREEN_WIDTH/2;
     pub const DISPLAY_HEIGHT: i32 = SCREEN_HEIGHT/2;
     pub use crate::map::*;
-    pub use crate::player::*;
+    //pub use crate::player::*;
     pub use crate::map_builder::*;
     pub use crate::camera::*;
     pub use crate::components::*;
@@ -72,6 +72,7 @@ impl GameState for State {
         ctx.cls();
         self.resources.insert(ctx.key); // adds contex keyboard to resources, Legion handles replacement of last ctx.key
         self.systems.execute(&mut self.ecs, &mut self.resources);
+        render_draw_buffer(ctx).expect("Render error");
         // TODO Render draw buffer
         //ctx.print(1,1,"Hiya bracket terminal!");
         // Removed CH6 for using legion // self.player.update(ctx, &self.map,&mut self.camera);
