@@ -71,6 +71,8 @@ impl GameState for State {
         ctx.set_active_console(2);
         ctx.cls();
         self.resources.insert(ctx.key); // adds contex keyboard to resources, Legion handles replacement of last ctx.key
+        ctx.set_active_console(0); // Makes sure we have the right console, for the right resolution
+        self.resources.insert(Point::from_tuple(ctx.mouse_pos())); // get mouse position
         //self.systems.execute(&mut self.ecs, &mut self.resources);
         let current_state = self.resources.get::<TurnState>().unwrap().clone();
         match current_state {
