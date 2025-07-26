@@ -6,6 +6,7 @@ mod collisions;
 mod random_move;
 mod end_turn;
 mod movement;
+mod hud;
 
 pub fn build_input_scheduler()-> Schedule {
     Schedule::builder()
@@ -13,6 +14,7 @@ pub fn build_input_scheduler()-> Schedule {
     .flush() // Call flush if making changes to the ECS data set
     .add_system(map_render::map_render_system())
     .add_system(entity_render::entity_render_system())
+    .add_system(hud::hud_system())
     .build()
 }
 
@@ -24,6 +26,7 @@ pub fn build_player_scheduler() -> Schedule {
     .flush()// Call flush if making changes to the ECS data set
     .add_system(map_render::map_render_system())
     .add_system(entity_render::entity_render_system())
+    .add_system(hud::hud_system())
     .add_system(end_turn::end_turn_system())
     .build()
 }
@@ -37,6 +40,7 @@ pub fn build_monster_scheduler() -> Schedule {
     .flush() // Call flush if making changes to the ECS data set
     .add_system(map_render::map_render_system())
     .add_system(entity_render::entity_render_system())
+    .add_system(hud::hud_system())
     .add_system(end_turn::end_turn_system())
     .build()
 }
