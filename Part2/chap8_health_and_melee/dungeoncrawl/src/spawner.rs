@@ -29,7 +29,7 @@ pub fn spawn_player(ecs : &mut World, pos : Point){
 /// spawn_monster(ecs: &mut World, rng: &mut RandomNumberGenerator, pos: Point);
 /// ```
 pub fn spawn_monster(ecs : &mut World, rng : &mut RandomNumberGenerator, pos: Point){
-    ecs.push(
+    /*ecs.push(
         (Enemy,
         pos,
         Render {
@@ -43,5 +43,31 @@ pub fn spawn_monster(ecs : &mut World, rng : &mut RandomNumberGenerator, pos: Po
             },
         MovingRandomly{}
         ),
+    );- Replaced with below*/
+    let(hp,name,glyph) = match rng.roll_dice(1,10) {
+        1..8 => goblin(),
+        _ => orc()
+    };
+
+    ecs.push(
+        (Enemy,
+            pos,
+            Render{
+                color: ColorPair::new(WHITE,BLACK),
+                glyph,
+            },
+            MovingRandomly{},
+            Health{current:hp, max:hp},
+            Name(name)
+        )
     );
 }
+
+fn goblin() -> (i32, String, FontCharType) {
+    (1,"Goblin".to_string(), to_cp437('g'))
+}
+
+fn orc() -> (i32, String, FontCharType) {
+    (2, "Orc".to_string(), to_cp437('o'))
+}
+
