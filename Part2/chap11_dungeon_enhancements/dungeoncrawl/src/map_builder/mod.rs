@@ -1,5 +1,6 @@
-use crate::{map_builder::empty::EmptyArchitect, prelude::*};
+use crate::{map_builder::empty::EmptyArchitect, map_builder::rooms::RoomArchitect, prelude::*};
 mod empty;
+mod rooms;
 
 trait MapArchitect {
     fn new(&mut self, rng: &mut RandomNumberGenerator)->MapBuilder;
@@ -53,7 +54,8 @@ impl MapBuilder {
         mb
     }*/
     pub fn new(rng: &mut RandomNumberGenerator) -> Self {
-        let mut architect = EmptyArchitect{};
+        //let mut architect = EmptyArchitect{};
+        let mut architect = RoomArchitect{};
         architect.new(rng)
     }
     /// Make all tiles the TileType Specified
