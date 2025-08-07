@@ -1,8 +1,7 @@
-use crate::{map_builder::drunkard::DrunkardsWalkArchitect, prelude::*};
+use crate::{map_builder::{automata::CellularAutomataArchitect, drunkard::DrunkardsWalkArchitect, rooms::RoomArchitect}, prelude::*};
 mod empty;
-//mod rooms;
-//use rooms::RoomsArchitect;
-//mod automata;
+mod rooms;
+mod automata;
 mod drunkard;
 
 trait MapArchitect {
@@ -67,9 +66,18 @@ impl MapBuilder {
         let mut architect = CellularAutomataArchitect{};
         architect.new(rng)
     }*/
-    pub fn new(rng: &mut RandomNumberGenerator)->Self {
+    /*pub fn new(rng: &mut RandomNumberGenerator)->Self {
         let mut architect = DrunkardsWalkArchitect{};
         architect.new(rng)
+    }*/
+    pub fn new(rng: &mut RandomNumberGenerator)->Self {
+        let mut architect : Box<dyn MapArchitect> = match rng.range(0,3) {
+            0 => Box::new(DrunkardsWalkArchitect{}),
+            1 => Box::new(RoomArchitect{}),
+            _ => Box::new(CellularAutomataArchitect{})
+        };
+        let mut mb = architect.new(rng);
+        mb
     }
     /// Make all tiles the TileType Specified
     /// 
