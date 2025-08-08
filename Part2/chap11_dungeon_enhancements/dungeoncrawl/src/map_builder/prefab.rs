@@ -37,18 +37,28 @@ pub fn apply_prefab(mb: &mut MapBuilder, rng: &mut RandomNumberGenerator){
 
         let mut can_place = false;
 
+        let mut true_list = Vec::new();
+
         dimensions.for_each(|pt|{
             let idx = mb.map.point2d_to_index(pt);
             let distance = dijkstra_map.map[idx];
             if distance < 2000.0 && distance > 20.0 && mb.amulet_start != pt {
-                can_place = true;
+                //can_place = true;
+                true_list.push(true);
             }
         });
+
+        if true_list.len() > 1 {
+            can_place = true;
+            println!("Able to place at {:?}",dimensions);
+        }
 
         if can_place {
             placement = Some(Point::new(dimensions.x1, dimensions.y1));
             let points = dimensions.point_set();
+            println!("{:?}",mb.monster_spawns.len());
             mb.monster_spawns.retain(|pt| !points.contains(pt));
+            println!("{:?}",mb.monster_spawns.len());
         }
         attempts += 1;
     }
@@ -66,7 +76,7 @@ pub fn apply_prefab(mb: &mut MapBuilder, rng: &mut RandomNumberGenerator){
                     'M'=>{
                         mb.map.tiles[idx] = TileType::Floor;
                         mb.monster_spawns.push(Point::new(tx,ty));
-                    },
+                    }
                     '-' => mb.map.tiles[idx] = TileType::Floor,
                     '#' => mb.map.tiles[idx] = TileType::Wall,
                     _ => println!("not covered")
