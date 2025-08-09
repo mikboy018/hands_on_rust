@@ -10,7 +10,7 @@ use crate::prelude::*;
 pub fn spawn_player(ecs : &mut World, pos : Point){
     ecs.push(
         (
-                        Player,
+                        Player{map_level: 0},
                         pos,
                         Render{
                             color: ColorPair::new(WHITE,BLACK), 
@@ -119,7 +119,7 @@ pub fn spawn_magic_mapper(ecs: &mut World, pos: Point){
     );
 }
 
-pub fn spawn_entity(
+pub fn spawn_entity_no_map(
     ecs: &mut World,
     rng: &mut RandomNumberGenerator,
     pos: Point 
@@ -127,7 +127,7 @@ pub fn spawn_entity(
     let roll = rng.roll_dice(1,6);
     match roll {
         1 => spawn_healing_potion(ecs, pos),
-        2 => spawn_magic_mapper(ecs, pos),
+        //2 => spawn_magic_mapper(ecs, pos),
         _ => spawn_monster(ecs, rng, pos)
     }
 }
