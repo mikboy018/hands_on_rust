@@ -124,7 +124,7 @@ impl State {
             let exit_idx = map_builder.map.point2d_to_index(map_builder.amulet_start);
             map_builder.map.tiles[exit_idx] = TileType::Exit;
         }
-        let first = map_builder.monster_spawns.iter().nth(0).unwrap();
+        //let first = map_builder.monster_spawns.iter().nth(0).unwrap();
         //spawn_magic_mapper(&mut self.ecs, *first);
         //map_builder.monster_spawns.remove(0); // Only spawn 1 map
         //map_builder.monster_spawns

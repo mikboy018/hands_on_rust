@@ -6,6 +6,14 @@ Templates (
             glyph: '!',
             levels: [0,1,2],
             provides: Some([ ("Healing",6)]),
+            frequency: 1
+        ),
+        Template(
+            entity_type: Item,
+            name: "Weak Healing Potion",
+            glyph: '!',
+            levels: [0,1,2],
+            provides: Some([ ("Healing",3)]),
             frequency: 2
         ),
         Template(
